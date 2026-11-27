@@ -21,7 +21,16 @@ import {
   RATE_LIMIT_EXPENSIVE,
 } from "@/lib/server/rate-limit";
 
-const exa = new Exa(process.env.EXA_API_KEY!);
+// Lazily construct the client so the route can be imported (and the build
+// can collect page data) without EXA_API_KEY present.
+let exa: Exa | null = null;
+function getExa(): Exa | null {
+  if (exa) return exa;
+  const key = process.env.EXA_API_KEY;
+  if (!key) return null;
+  exa = new Exa(key);
+  return exa;
+}
 
 const MODES = new Set(["search", "answer", "synthesis"] as const);
 const MAX_QUERY_LEN = 1000;
@@ -38,6 +47,11 @@ export async function POST(request: Request) {
     identifyClient(request, auth.uid),
   );
   if (!rl.ok) return rateLimitResponse(rl);
+
+  const client = getExa();
+  if (!client) {
+    return Response.json({ error: "Research is not configured" }, { status: 503 });
+  }
 
   try {
     const body = (await request.json()) as { query?: unknown; mode?: unknown };
@@ -59,7 +73,7 @@ export async function POST(request: Request) {
     }
 
     if (mode === "answer" || mode === "synthesis") {
-      const response = await exa.answer(query, { text: true, model: "exa" });
+      const response = await client.answer(query, { text: true, model: "exa" });
       return Response.json({
         type: "answer",
         answer: response.answer as string,
@@ -73,7 +87,7 @@ export async function POST(request: Request) {
       });
     }
 
-    const results = await exa.search(query, {
+    const results = await client.search(query, {
       type: "auto",
       numResults: 5,
       useAutoprompt: true,
