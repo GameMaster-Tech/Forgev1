@@ -12,9 +12,18 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex bg-background relative">
+    <div className="min-h-screen flex bg-background relative overflow-hidden">
       {/* Left panel — branding */}
-      <div className="hidden lg:flex lg:w-[42%] bg-foreground dark:bg-surface relative flex-col justify-between p-12 border-r border-border">
+      <div className="hidden lg:flex lg:w-[42%] bg-foreground dark:bg-surface relative flex-col justify-between p-12 border-r border-border overflow-hidden">
+        {/* Flowing ink — slow drifting colour fields behind the copy */}
+        <div className="auth-flow" aria-hidden>
+          <span className="auth-flow-orb auth-flow-orb-a" />
+          <span className="auth-flow-orb auth-flow-orb-b" />
+          <span className="auth-flow-orb auth-flow-orb-c" />
+          <span className="auth-flow-ribbons" />
+          <span className="auth-flow-sheen" />
+        </div>
+
         <div className="relative z-10">
           <Link href="/" className="flex items-center gap-3">
             <div className="relative w-8 h-8 bg-violet flex items-center justify-center">
@@ -46,8 +55,14 @@ export default function AuthLayout({
       </div>
 
       {/* Right panel — form */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 relative">
-        <div className="absolute top-4 right-4">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 relative overflow-hidden">
+        {/* A single soft light source drifting behind the form */}
+        <div className="auth-flow" aria-hidden>
+          <span className="auth-flow-orb auth-flow-orb-d" />
+          <span className="auth-flow-sheen auth-flow-sheen-soft" />
+        </div>
+
+        <div className="absolute top-4 right-4 z-10">
           <ThemeToggle />
         </div>
 
@@ -59,7 +74,7 @@ export default function AuthLayout({
           <span className="font-display font-bold text-lg text-foreground tracking-tight">FORGE</span>
         </Link>
 
-        <div className="w-full max-w-md">{children}</div>
+        <div className="w-full max-w-md relative z-10">{children}</div>
       </div>
     </div>
   );

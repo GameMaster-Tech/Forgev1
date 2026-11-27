@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase/config";
+import { completeGoogleRedirect } from "@/lib/firebase/auth";
 
 interface AuthContextValue {
   user: User | null;
@@ -40,6 +41,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (readE2EStub()) return;
+    // Completes a Google sign-in that used the full-page redirect
+    // fallback (popup blocked / embedded browser). No-op otherwise.
+    void completeGoogleRedirect();
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
       setLoading(false);
