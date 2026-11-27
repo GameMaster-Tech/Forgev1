@@ -119,6 +119,12 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   // Hide framework fingerprint — small but free hardening.
   poweredByHeader: false,
+  // PROJECT.md is read at request time by /docs and /api/project-doc, so it
+  // must travel with the serverless bundles of those routes.
+  outputFileTracingIncludes: {
+    "/docs": ["./PROJECT.md"],
+    "/api/project-doc": ["./PROJECT.md"],
+  },
   // Always serve security headers on every path. Static assets get them
   // too, which is harmless and means a malicious script injected into
   // `/_next/static/*` would still be CSP-restricted.

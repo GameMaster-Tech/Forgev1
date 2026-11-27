@@ -1291,3 +1291,132 @@ html[data-reduce-motion="on"] .auth-flow-sheen,
 html[data-reduce-motion="on"] .auth-flow-ribbons {
   animation: none;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   PROJECT DOCUMENT — /docs
+   Long-form reading styles for the exported PROJECT.md. Tuned for
+   the app's own type scale and both themes.
+   ═══════════════════════════════════════════════════════════════ */
+
+.project-doc {
+  color: var(--foreground);
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 74ch;
+}
+
+.project-doc > * + * {
+  margin-top: 1rem;
+}
+
+.project-doc h1 {
+  font-family: var(--font-urbanist);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-top: 0;
+}
+
+.project-doc h2 {
+  font-family: var(--font-urbanist);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-doc h3 {
+  font-family: var(--font-urbanist);
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-top: 2rem;
+}
+
+.project-doc p,
+.project-doc li {
+  color: var(--muted);
+}
+
+.project-doc strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.project-doc a {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.project-doc ul,
+.project-doc ol {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.project-doc ol {
+  list-style: decimal;
+}
+
+.project-doc li + li {
+  margin-top: 0.35rem;
+}
+
+.project-doc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  color: var(--foreground);
+  background: var(--surface-light);
+  padding: 0.1em 0.35em;
+}
+
+.project-doc pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+}
+
+.project-doc pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.82em;
+  line-height: 1.6;
+}
+
+.project-doc blockquote {
+  border-left: 2px solid var(--voice);
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
+.project-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86em;
+  display: block;
+  overflow-x: auto;
+}
+
+.project-doc th,
+.project-doc td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.project-doc th {
+  color: var(--foreground);
+  font-weight: 600;
+  background: var(--surface);
+}
+
+.project-doc hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}

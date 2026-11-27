@@ -1,22 +1,20 @@
 "use client";
 
 /**
- * HowItWorks — the voice loop in three beats: Speak → Aria acts → It's done.
- * Light "Obsidian Ink" canvas to contrast the dark hero; indigo structure with
- * the amber voice accent. Each step animates in on scroll.
+ * HowItWorks — the voice loop, three beats on a hairline spine.
+ *
+ * This content really is a sequence (speak → act → done), so numbering earns
+ * its place: the step number is the timestamp of the loop, not decoration.
  */
 
-import { motion } from "framer-motion";
 import { Mic, Wand2, Check } from "lucide-react";
-
-const ease = [0.22, 0.61, 0.36, 1] as const;
 
 const steps = [
   {
     n: "01",
     icon: Mic,
     title: "Speak",
-    body: "Press F2 and talk like you would to a teammate. “Open the launch project.” “Draft a brief on pricing.” “Add a focus block tomorrow at 9.”",
+    body: "Press F2 and talk the way you would to a teammate. “Open the launch project.” “Draft a brief on pricing.” “Add a focus block tomorrow at nine.”",
     accent: "var(--voice)",
   },
   {
@@ -29,76 +27,72 @@ const steps = [
   {
     n: "03",
     icon: Check,
-    title: "It's done",
-    body: "Real changes, saved and synced — documents written, events on your calendar, projects set up. No tab-juggling, no forms, no busywork.",
+    title: "It is done",
+    body: "Real changes, saved and synced: documents written, events placed, projects set up. No tab-juggling, no forms, no busywork.",
     accent: "var(--green)",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative py-28 bg-background overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.025] dark:opacity-[0.04] pointer-events-none"
-        style={{ backgroundImage: "radial-gradient(circle at 1px 1px, var(--foreground) 0.5px, transparent 0)", backgroundSize: "32px 32px" }}
-      />
-      <div className="relative max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5, ease }}
-          className="max-w-2xl mb-16"
-        >
-          <div className="flex items-center gap-3 mb-5">
-            <span className="w-8 h-[2px]" style={{ background: "var(--voice)" }} />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--voice)" }}>
-              How it works
-            </span>
-          </div>
-          <h2 className="font-display font-black text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] tracking-[-0.03em] text-foreground">
-            Three words in. <br />A workspace that moves itself.
+    <section id="how-it-works" className="relative border-t border-border bg-background py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:items-end">
+          <h2 className="font-display text-[clamp(2rem,4.2vw,3.1rem)] font-black leading-[1.04] tracking-[-0.035em] text-foreground">
+            Three words in.
+            <br className="hidden sm:block" /> A workspace that moves itself.
           </h2>
-        </motion.div>
+          <p className="max-w-[40ch] text-[15px] leading-relaxed text-muted">
+            The loop is short on purpose: you say the thing, Aria does the thing,
+            and the change is already saved when she finishes the sentence.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <ol className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
           {steps.map((s, i) => {
             const Icon = s.icon;
             return (
-              <motion.div
-                key={s.n}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, ease, delay: i * 0.12 }}
-                className="relative rounded-[0.75rem] border border-border bg-foreground/[0.015] p-7 hover:bg-foreground/[0.03] transition-colors"
-              >
-                <div className="flex items-center justify-between mb-6">
+              <li key={s.n} className="relative">
+                {/* spine segment + node */}
+                <div className="relative mb-7 h-6">
                   <span
-                    className="w-11 h-11 rounded-full flex items-center justify-center"
-                    style={{ background: `color-mix(in srgb, ${s.accent} 14%, transparent)`, color: s.accent }}
-                  >
-                    <Icon size={18} strokeWidth={2.25} />
-                  </span>
+                    className="absolute left-0 top-1/2 h-px w-full"
+                    style={{ background: "var(--border)" }}
+                  />
                   <span
-                    className="font-display font-black text-[2rem] leading-none tabular-nums"
-                    style={{ color: `color-mix(in srgb, ${s.accent} 30%, var(--border))` }}
+                    className="absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2"
+                    style={{ background: s.accent }}
+                  />
+                  <span
+                    className="absolute right-0 top-1/2 -translate-y-1/2 font-display text-[11px] font-bold tabular-nums"
+                    style={{ color: "var(--muted)" }}
                   >
                     {s.n}
                   </span>
                 </div>
-                <h3 className="font-display font-bold text-foreground text-xl tracking-[-0.01em] mb-2.5">
-                  {s.title}
-                </h3>
-                <p className="text-[13.5px] text-muted leading-relaxed">{s.body}</p>
+
+                <div className="flex items-center gap-3">
+                  <Icon size={17} strokeWidth={2.25} style={{ color: s.accent }} />
+                  <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-foreground">
+                    {s.title}
+                  </h3>
+                </div>
+                <p className="mt-3 max-w-[42ch] text-[13.5px] leading-relaxed text-muted">
+                  {s.body}
+                </p>
 
                 {i < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-1/2 -right-3 z-10 -translate-y-1/2 text-border">→</div>
+                  <span
+                    aria-hidden
+                    className="absolute -right-5 top-[3.1rem] hidden text-border md:block"
+                  >
+                    →
+                  </span>
                 )}
-              </motion.div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );

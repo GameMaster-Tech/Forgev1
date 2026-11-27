@@ -5,7 +5,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, ArrowRight, AlertCircle } from "lucide-react";
 import { motion } from "framer-motion";
-import { signIn, signInWithGoogle, googleAuthErrorMessage, isPopupDismissal } from "@/lib/firebase/auth";
+import {
+  signIn,
+  signInWithGoogle,
+  googleAuthErrorMessage,
+  isPopupDismissal,
+  authErrorMessage,
+} from "@/lib/firebase/auth";
 
 const ease = [0.22, 0.61, 0.36, 1] as const;
 
@@ -26,16 +32,8 @@ export default function LoginPage() {
       await signIn(email, password);
       router.push("/research");
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Login failed";
-      if (message.includes("invalid-credential") || message.includes("wrong-password")) {
-        setError("Invalid email or password.");
-      } else if (message.includes("user-not-found")) {
-        setError("No account found with this email.");
-      } else if (message.includes("too-many-requests")) {
-        setError("Too many attempts. Try again later.");
-      } else {
-        setError("Something went wrong. Please try again.");
-      }
+      console.error("[auth] email sign-in failed", err);
+      setError(authErrorMessage(err, "Sign-in failed. Please try again"));
     } finally {
       setLoading(false);
     }

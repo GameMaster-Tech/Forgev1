@@ -1,15 +1,15 @@
 "use client";
 
 /**
- * Hero — a living, centered voice-native stage.
+ * Hero — the nocturne stage.
  *
- * Drifting aurora (amber + indigo + cyan blobs), a mouse-reactive glow, a
- * self-cycling "voice bar" that types real Aria commands with a live waveform
- * and a result flash, and capability chips that float in orbit. Everything is
- * transform/opacity-only, so it stays smooth.
+ * A deep ink ground, one warm lamp (Aria's voice), warm hairlines instead of
+ * cards, and an asymmetric split: the claim on the left, the live voice
+ * stage on the right. The demo is the product story, so it is the only
+ * thing that keeps moving on its own.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Mic, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -24,220 +24,236 @@ const COMMANDS = [
   { say: "Set up my workspace", done: "Workspace ready" },
 ];
 
-const CHIPS = ["Navigate", "Write", "Research", "Schedule", "Summarize", "Plan"];
+const INK = "#07070D";
+const PARCHMENT = "#F3EFE6";
+const MUTED = "rgba(243,239,230,0.58)";
+const LAMP = "#E9B96A";
+const RULE = "rgba(233,185,106,0.20)";
 
 export default function Hero() {
   return (
     <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{ background: "#0A0812", color: "#F4F1EA" }}
+      className="relative overflow-hidden"
+      style={{ background: INK, color: PARCHMENT }}
     >
-      <Aurora />
-      {/* dot grid */}
+      {/* one warm lamp, no aurora */}
       <div
-        className="absolute inset-0 opacity-[0.05] pointer-events-none"
-        style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #F4F1EA 0.5px, transparent 0)", backgroundSize: "36px 36px" }}
+        aria-hidden
+        className="pointer-events-none absolute -right-[12%] -top-[18rem] h-[44rem] w-[44rem] rounded-full blur-[150px]"
+        style={{ background: "radial-gradient(circle, rgba(233,185,106,0.20), transparent 66%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.5]"
+        style={{
+          backgroundImage: `repeating-linear-gradient(90deg, ${RULE} 0 1px, transparent 1px 25%)`,
+          maskImage: "linear-gradient(to bottom, transparent, black 18%, black 70%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, black 18%, black 70%, transparent)",
+        }}
       />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center py-28">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease }}
-          className="inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 mb-9"
-          style={{ borderColor: "rgba(226,180,102,0.35)", background: "rgba(226,180,102,0.07)" }}
-        >
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ background: "#E2B466" }} />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5" style={{ background: "#E2B466" }} />
-          </span>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: "#E2B466" }}>
-            The AI-voice-native workspace
-          </span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease, delay: 0.06 }}
-          className="font-display font-black leading-[0.95] tracking-[-0.04em] text-[clamp(3rem,8vw,6rem)]"
-        >
-          Your workspace,
-          <br />
-          at the speed of{" "}
-          <motion.span
-            className="bg-clip-text text-transparent"
-            style={{ backgroundImage: "linear-gradient(100deg,#E2B466,#F0CF9A,#E2B466)", backgroundSize: "200% auto" }}
-            animate={{ backgroundPosition: ["0% center", "200% center"] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+      <div className="relative mx-auto grid max-w-7xl gap-14 px-6 pb-24 pt-32 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16 lg:px-10 lg:pb-32 lg:pt-40">
+        <div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, ease }}
+            className="mb-8 flex items-center gap-3"
           >
-            speech
-          </motion.span>
-          .
-        </motion.h1>
+            <span className="h-px w-9" style={{ background: LAMP }} />
+            <span className="text-[13px] font-medium" style={{ color: LAMP }}>
+              Voice-native workspace
+            </span>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease, delay: 0.16 }}
-          className="mt-7 text-[1.1rem] leading-relaxed mx-auto max-w-xl"
-          style={{ color: "rgba(244,241,234,0.6)" }}
-        >
-          Meet <span style={{ color: "#F4F1EA", fontWeight: 600 }}>Aria</span> — your voice in Forge. Say what you
-          want; watch her navigate, create, schedule, research, and write it, hands-free.
-        </motion.p>
-
-        {/* Live voice bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.6, ease, delay: 0.26 }}
-          className="mt-10"
-        >
-          <VoiceBar />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease, delay: 0.36 }}
-          className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5"
-        >
-          <Link
-            href="/auth/signup"
-            className="group inline-flex items-center gap-2.5 rounded-[0.5rem] px-7 py-3.5 text-[15px] font-semibold transition-transform active:scale-[0.98]"
-            style={{ background: "#E2B466", color: "#0A0812", boxShadow: "0 14px 44px -10px rgba(226,180,102,0.6)" }}
+          <motion.h1
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease, delay: 0.05 }}
+            className="font-display text-[clamp(2.75rem,6.2vw,5rem)] font-black leading-[0.96] tracking-[-0.045em]"
           >
-            <Mic size={16} strokeWidth={2.5} />
-            Start with your voice
-            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
-          <a
-            href="#how-it-works"
-            className="inline-flex items-center gap-2 rounded-[0.5rem] px-6 py-3.5 text-[15px] transition-colors"
-            style={{ border: "1px solid rgba(244,241,234,0.18)", color: "rgba(244,241,234,0.85)" }}
-          >
-            See it work
-          </a>
-        </motion.div>
+            Your workspace,
+            <br />
+            <span style={{ color: LAMP }}>runs on speech.</span>
+          </motion.h1>
 
-        {/* Floating capability chips */}
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-2.5">
-          {CHIPS.map((c, i) => (
-            <motion.span
-              key={c}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: [0, -5, 0] }}
-              transition={{
-                opacity: { duration: 0.4, delay: 0.5 + i * 0.07 },
-                y: { duration: 3 + (i % 3), repeat: Infinity, ease: "easeInOut", delay: i * 0.2 },
-              }}
-              className="text-[12px] rounded-full px-3.5 py-1.5"
-              style={{ border: "1px solid rgba(244,241,234,0.12)", color: "rgba(244,241,234,0.62)", background: "rgba(255,255,255,0.02)" }}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease, delay: 0.14 }}
+            className="mt-7 max-w-[46ch] text-[1.05rem] leading-relaxed"
+            style={{ color: MUTED }}
+          >
+            Aria is the voice inside Forge. Say what you want and she navigates,
+            writes, schedules and researches it — in your real workspace, while
+            you watch.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease, delay: 0.22 }}
+            className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+          >
+            <Link
+              href="/auth/signup"
+              className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[15px] font-semibold transition-transform active:scale-[0.99]"
+              style={{ background: LAMP, color: INK }}
             >
-              {c}
-            </motion.span>
-          ))}
+              <Mic size={16} strokeWidth={2.5} />
+              Start with your voice
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+            <a
+              href="#how-it-works"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[15px] transition-colors hover:bg-white/[0.04]"
+              style={{ border: `1px solid ${RULE}`, color: "rgba(243,239,230,0.85)" }}
+            >
+              See it work
+            </a>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.34 }}
+            className="mt-10 max-w-[44ch] text-[13px] leading-relaxed"
+            style={{ color: "rgba(243,239,230,0.42)" }}
+          >
+            Navigate. Write. Research. Schedule. Summarize. Plan. One agent across
+            every surface.
+          </motion.p>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease, delay: 0.28 }}
+        >
+          <VoiceStage />
+        </motion.div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-28 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent, #0A0812)" }} />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+        style={{ background: `linear-gradient(to bottom, transparent, ${INK})` }}
+      />
     </section>
   );
 }
 
-/* ───────────────────────── aurora ───────────────────────── */
+/* ───────────────────────── voice stage ───────────────────────── */
 
-function Aurora() {
+function VoiceStage() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <motion.div
-        className="absolute rounded-full blur-[120px]"
-        style={{ width: 560, height: 560, top: "-10%", right: "2%", background: "rgba(226,180,102,0.22)" }}
-        animate={{ x: [0, -40, 20, 0], y: [0, 30, -20, 0], scale: [1, 1.1, 0.95, 1] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute rounded-full blur-[120px]"
-        style={{ width: 620, height: 620, bottom: "-15%", left: "0%", background: "rgba(99,102,241,0.2)" }}
-        animate={{ x: [0, 50, -20, 0], y: [0, -30, 20, 0], scale: [1, 0.95, 1.1, 1] }}
-        transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute rounded-full blur-[140px]"
-        style={{ width: 480, height: 480, top: "30%", left: "40%", background: "rgba(34,211,238,0.08)" }}
-        animate={{ x: [0, 30, -30, 0], y: [0, 20, -10, 0] }}
-        transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-      />
+    <div className="relative">
+      {/* corner ticks */}
+      <span className="absolute -left-px -top-px h-3 w-3 border-l border-t" style={{ borderColor: LAMP }} />
+      <span className="absolute -right-px -top-px h-3 w-3 border-r border-t" style={{ borderColor: LAMP }} />
+      <span className="absolute -bottom-px -left-px h-3 w-3 border-b border-l" style={{ borderColor: LAMP }} />
+      <span className="absolute -bottom-px -right-px h-3 w-3 border-b border-r" style={{ borderColor: LAMP }} />
+
+      <div className="relative px-5 py-5" style={{ border: `1px solid ${RULE}`, background: "rgba(255,255,255,0.018)" }}>
+        <div className="mb-4 flex items-center justify-between">
+          <span className="text-[11px] font-medium" style={{ color: "rgba(243,239,230,0.45)" }}>
+            Aria, in your workspace
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[11px]" style={{ color: LAMP }}>
+            <span className="h-1 w-1 rounded-full" style={{ background: LAMP }} />
+            listening
+          </span>
+        </div>
+
+        <VoiceBar />
+
+        <div className="mt-4 flex items-center justify-between text-[11px]" style={{ color: "rgba(243,239,230,0.35)" }}>
+          <span>Press F2 to talk</span>
+          <span>Works in the app you are already in</span>
+        </div>
+      </div>
     </div>
   );
 }
 
-/* ───────────────────────── voice bar ───────────────────────── */
-
 function VoiceBar() {
   const [idx, setIdx] = useState(0);
+  // The demo remounts per command, so its ticking state starts clean without
+  // resetting state inside an effect.
+  const next = useCallback(() => setIdx((v) => (v + 1) % COMMANDS.length), []);
+  const cmd = COMMANDS[idx];
+
+  return <VoiceDemo key={idx} cmd={cmd} onDone={next} />;
+}
+
+function VoiceDemo({
+  cmd,
+  onDone,
+}: {
+  cmd: (typeof COMMANDS)[number];
+  onDone: () => void;
+}) {
   const [phase, setPhase] = useState<"typing" | "done">("typing");
   const [n, setN] = useState(0);
-  const cmd = COMMANDS[idx];
-  const timers = useRef<number[]>([]);
 
   useEffect(() => {
-    timers.current.forEach((t) => clearTimeout(t));
-    timers.current = [];
-    setN(0);
-    setPhase("typing");
+    const timers: number[] = [];
     const text = cmd.say;
     let i = 0;
     const tick = () => {
       i += 1;
       setN(i);
       if (i < text.length) {
-        timers.current.push(window.setTimeout(tick, 45));
+        timers.push(window.setTimeout(tick, 45));
       } else {
-        timers.current.push(window.setTimeout(() => setPhase("done"), 600));
-        timers.current.push(
-          window.setTimeout(() => setIdx((v) => (v + 1) % COMMANDS.length), 2200),
-        );
+        timers.push(window.setTimeout(() => setPhase("done"), 600));
+        timers.push(window.setTimeout(onDone, 2400));
       }
     };
-    timers.current.push(window.setTimeout(tick, 350));
-    return () => timers.current.forEach((t) => clearTimeout(t));
-  }, [idx, cmd.say]);
+    timers.push(window.setTimeout(tick, 400));
+    return () => timers.forEach(clearTimeout);
+  }, [cmd.say, onDone]);
 
   return (
-    <div
-      className="mx-auto max-w-xl rounded-2xl border px-4 py-3.5 flex items-center gap-3"
-      style={{ borderColor: "rgba(244,241,234,0.12)", background: "rgba(255,255,255,0.025)", backdropFilter: "blur(8px)", boxShadow: "0 30px 80px -30px rgba(0,0,0,0.8)" }}
-    >
-      <span className="relative w-9 h-9 shrink-0 rounded-full flex items-center justify-center" style={{ background: "rgba(226,180,102,0.16)", color: "#E2B466" }}>
+    <div className="flex items-center gap-3">
+      <span
+        className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+        style={{ background: "rgba(233,185,106,0.14)", color: LAMP }}
+      >
         <Mic size={15} strokeWidth={2.5} />
         <motion.span
           className="absolute inset-0 rounded-full"
-          style={{ border: "1.5px solid #E2B466" }}
-          animate={{ scale: [1, 1.5], opacity: [0.5, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+          style={{ border: `1.5px solid ${LAMP}` }}
+          animate={{ scale: [1, 1.45], opacity: [0.45, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
         />
       </span>
 
-      {/* mini waveform */}
-      <div className="flex items-center gap-[2px] h-6">
-        {Array.from({ length: 9 }).map((_, i) => (
+      <div className="flex h-5 items-center gap-[2px]">
+        {Array.from({ length: 7 }).map((_, i) => (
           <motion.span
             key={i}
-            className="w-[2px] rounded-full"
-            style={{ background: "#E2B466" }}
-            animate={phase === "typing" ? { height: [4, 8 + ((i * 13) % 14), 4] } : { height: 4 }}
-            transition={phase === "typing" ? { duration: 0.6 + (i % 4) * 0.1, repeat: Infinity, ease: "easeInOut", delay: i * 0.04 } : { duration: 0.3 }}
+            className="w-[2px]"
+            style={{ background: LAMP }}
+            animate={phase === "typing" ? { height: [3, 7 + ((i * 13) % 11), 3] } : { height: 3 }}
+            transition={
+              phase === "typing"
+                ? { duration: 0.6 + (i % 4) * 0.1, repeat: Infinity, ease: "easeInOut", delay: i * 0.05 }
+                : { duration: 0.3 }
+            }
           />
         ))}
       </div>
 
-      <div className="flex-1 min-w-0 text-left">
-        <span className="text-[14px]" style={{ color: "rgba(244,241,234,0.92)" }}>
+      <div className="min-w-0 flex-1">
+        <span className="text-[13.5px]" style={{ color: "rgba(243,239,230,0.90)" }}>
           {cmd.say.slice(0, n)}
           {phase === "typing" && (
-            <motion.span className="inline-block w-[2px] h-[15px] align-middle ml-[1px]" style={{ background: "#E2B466" }} animate={{ opacity: [1, 0, 1] }} transition={{ duration: 0.8, repeat: Infinity }} />
+            <motion.span
+              className="ml-[1px] inline-block h-[14px] w-[2px] align-middle"
+              style={{ background: LAMP }}
+              animate={{ opacity: [1, 0, 1] }}
+              transition={{ duration: 0.8, repeat: Infinity }}
+            />
           )}
         </span>
       </div>
@@ -245,13 +261,13 @@ function VoiceBar() {
       <AnimatePresence>
         {phase === "done" && (
           <motion.span
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
-            style={{ background: "rgba(99,102,241,0.16)", color: "#A5B4FC" }}
+            initial={{ opacity: 0, x: 6 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0 }}
+            className="inline-flex shrink-0 items-center gap-1.5 px-2 py-1 text-[10.5px] font-semibold"
+            style={{ background: "rgba(139,147,255,0.16)", color: "#AAB0FF" }}
           >
-            <Check size={11} strokeWidth={3} />
+            <Check size={10} strokeWidth={3} />
             {cmd.done}
           </motion.span>
         )}

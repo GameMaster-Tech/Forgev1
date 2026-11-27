@@ -1,55 +1,68 @@
 "use client";
 
 /**
- * CTASection — closing call, mirroring the hero's dark voice stage so the page
- * bookends on the same note: amber glow, one clear action.
+ * CTASection — the close.
+ *
+ * One lamp, one sentence, one action. It bookends the hero so the page ends
+ * on the same ink ground it started on.
  */
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, Mic } from "lucide-react";
 
-const ease = [0.22, 0.61, 0.36, 1] as const;
+const INK = "#07070D";
+const PARCHMENT = "#F3EFE6";
+const LAMP = "#E9B96A";
+const RULE = "rgba(233,185,106,0.20)";
 
 export default function CTASection() {
   return (
-    <section className="relative py-28 overflow-hidden" style={{ background: "#0A0812", color: "#F4F1EA" }}>
+    <section className="relative overflow-hidden border-t" style={{ background: INK, borderColor: RULE }}>
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(80% 120% at 50% 0%, rgba(226,180,102,0.16), transparent 60%)" }}
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-0 h-[26rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[140px]"
+        style={{ background: "radial-gradient(circle, rgba(233,185,106,0.18), transparent 65%)" }}
       />
-      <motion.div
-        initial={{ opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6, ease }}
-        className="relative max-w-3xl mx-auto px-6 text-center"
-      >
-        <span className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: "#E2B466" }}>
-          Forge — the AI-voice-native workspace
-        </span>
-        <h2 className="mt-6 font-display font-black text-[clamp(2.2rem,5.5vw,4rem)] leading-[1.02] tracking-[-0.035em]">
+
+      <div className="relative mx-auto max-w-3xl px-6 py-24 text-center">
+        <span className="mb-7 inline-flex h-px w-12" style={{ background: LAMP }} />
+
+        <h2
+          className="font-display text-[clamp(2.2rem,5.4vw,3.8rem)] font-black leading-[1] tracking-[-0.04em]"
+          style={{ color: PARCHMENT }}
+        >
           Stop clicking.
           <br />
-          <span style={{ fontStyle: "italic", fontWeight: 500, color: "#E2B466", fontFamily: "Georgia, 'Times New Roman', serif" }}>
-            Start saying.
-          </span>
+          <span style={{ color: LAMP }}>Start saying.</span>
         </h2>
-        <p className="mt-6 text-[1.05rem] leading-relaxed mx-auto max-w-md" style={{ color: "rgba(244,241,234,0.6)" }}>
-          Your workspace, driven by your voice. Set it up in seconds — Aria takes it from there.
+
+        <p
+          className="mx-auto mt-6 max-w-[42ch] text-[1.02rem] leading-relaxed"
+          style={{ color: "rgba(243,239,230,0.58)" }}
+        >
+          Your workspace, driven by your voice. Set it up in seconds — Aria takes
+          it from there.
         </p>
-        <div className="mt-9 flex items-center justify-center gap-3.5">
+
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/auth/signup"
-            className="group inline-flex items-center gap-2.5 rounded-[0.5rem] px-7 py-3.5 text-[15px] font-semibold transition-transform active:scale-[0.98]"
-            style={{ background: "#E2B466", color: "#0A0812", boxShadow: "0 14px 40px -12px rgba(226,180,102,0.6)" }}
+            className="group inline-flex items-center gap-2.5 px-7 py-3.5 text-[15px] font-semibold transition-transform active:scale-[0.99]"
+            style={{ background: LAMP, color: INK }}
           >
             <Mic size={16} strokeWidth={2.5} />
-            Get started — free
-            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+            Get started free
+            <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+          </Link>
+          <Link
+            href="/docs"
+            className="inline-flex items-center gap-2 px-6 py-3.5 text-[15px] transition-colors hover:bg-white/[0.04]"
+            style={{ border: `1px solid ${RULE}`, color: "rgba(243,239,230,0.8)" }}
+          >
+            Read the project doc
           </Link>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -1,69 +1,66 @@
 "use client";
 
 /**
- * Features — what Aria can actually do, as a quiet, confident capability grid.
- * Voice-native messaging; indigo + amber on the light canvas.
+ * Features — a capability ledger.
+ *
+ * No card grid: one ruled list, two columns on wide screens, each row a
+ * capability with its verb as the title. Rules carry the structure, so the
+ * dark theme reads as ink on paper rather than a stack of boxes.
  */
 
-import { motion } from "framer-motion";
 import { Compass, FileText, CalendarClock, Search, Sparkles, ShieldCheck } from "lucide-react";
 
-const ease = [0.22, 0.61, 0.36, 1] as const;
-
 const features = [
-  { icon: Compass, title: "Navigate by voice", body: "Jump to any project, document, team, or calendar view — Aria's cursor walks there and opens it." },
-  { icon: FileText, title: "Write & edit, hands-free", body: "“Draft a brief on X.” She creates the doc and types it into the live editor while you watch." },
-  { icon: CalendarClock, title: "Plan your time", body: "Events, tasks, goals, and habits — created as real, synced records the moment you ask." },
-  { icon: Search, title: "Research in the flow", body: "Ask a question out loud; Aria pulls it into Research without you ever leaving what you're doing." },
-  { icon: Sparkles, title: "Sees what you see", body: "“Summarize this.” “What's on screen?” She reads your current view and answers in context." },
-  { icon: ShieldCheck, title: "You stay in control", body: "Every destructive action is confirmed, every step is visible. Aria never hides what she's doing." },
+  { icon: Compass, title: "Navigate by voice", body: "Jump to any project, document, team or calendar view. Aria's cursor walks there and opens it." },
+  { icon: FileText, title: "Write and edit, hands-free", body: "“Draft a brief on X.” She creates the doc and types into the live editor while you watch." },
+  { icon: CalendarClock, title: "Plan your time", body: "Events, tasks, goals and habits become real, synced records the moment you ask for them." },
+  { icon: Search, title: "Research in the flow", body: "Ask a question out loud; the answer lands in Research without you leaving what you were doing." },
+  { icon: Sparkles, title: "Sees what you see", body: "“Summarize this.” “What's on screen?” She reads the current view and answers in context." },
+  { icon: ShieldCheck, title: "You stay in control", body: "Every destructive action is confirmed and every step is visible. Aria never hides what she is doing." },
 ];
 
 export default function Features() {
   return (
-    <section className="relative py-28 bg-background overflow-hidden">
-      <div className="relative max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5, ease }}
-          className="max-w-2xl mb-14"
-        >
-          <div className="flex items-center gap-3 mb-5">
-            <span className="w-8 h-[2px]" style={{ background: "var(--violet)" }} />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-violet">
-              One agent, your whole workspace
-            </span>
-          </div>
-          <h2 className="font-display font-black text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] tracking-[-0.03em] text-foreground">
-            Everything you can do in Forge — <span style={{ color: "var(--voice)" }}>now you can just say.</span>
+    <section id="features" className="relative border-t border-border bg-background py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.75fr)] lg:items-end">
+          <h2 className="font-display text-[clamp(2rem,4.2vw,3.1rem)] font-black leading-[1.04] tracking-[-0.035em] text-foreground">
+            Everything you can do in Forge,
+            <br className="hidden sm:block" /> now you can just say.
           </h2>
-        </motion.div>
+          <p className="max-w-[42ch] text-[15px] leading-relaxed text-muted">
+            One agent across documents, calendar, tasks and research. The same
+            workspace you would click through — driven by a sentence.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border rounded-[0.75rem] overflow-hidden border border-border">
+        <ul className="mt-14 grid grid-cols-1 border-t border-border sm:grid-cols-2">
           {features.map((f, i) => {
             const Icon = f.icon;
             return (
-              <motion.div
+              <li
                 key={f.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.45, ease, delay: (i % 3) * 0.08 }}
-                className="group bg-background hover:bg-foreground/[0.025] transition-colors p-7"
+                className={`group border-b border-border py-7 ${
+                  i % 2 === 0 ? "sm:pr-10" : "sm:border-l sm:border-border sm:pl-10"
+                }`}
               >
-                <span className="inline-flex w-10 h-10 rounded-[0.5rem] items-center justify-center mb-5 text-violet group-hover:text-[color:var(--voice)] transition-colors" style={{ background: "color-mix(in srgb, var(--violet) 10%, transparent)" }}>
-                  <Icon size={18} strokeWidth={2} />
-                </span>
-                <h3 className="font-display font-bold text-foreground text-[1.05rem] tracking-[-0.01em] mb-2">
-                  {f.title}
-                </h3>
-                <p className="text-[13px] text-muted leading-relaxed">{f.body}</p>
-              </motion.div>
+                <div className="flex items-start gap-4">
+                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center border border-border text-violet transition-colors group-hover:border-[color:var(--voice)] group-hover:text-[color:var(--voice)]">
+                    <Icon size={16} strokeWidth={2} />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[1.02rem] font-bold tracking-[-0.01em] text-foreground">
+                      {f.title}
+                    </h3>
+                    <p className="mt-1.5 max-w-[46ch] text-[13.5px] leading-relaxed text-muted">
+                      {f.body}
+                    </p>
+                  </div>
+                </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

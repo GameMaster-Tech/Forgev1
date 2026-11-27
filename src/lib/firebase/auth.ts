@@ -110,6 +110,52 @@ export function googleAuthErrorMessage(err: unknown): string {
   }
 }
 
+/**
+ * Human-readable copy for email/password failures.
+ *
+ * Firebase puts the machine-readable reason in `err.code`, never in the
+ * message, so classifying on the message alone sent every unmapped
+ * failure (provider disabled, network, bad key) to a bare "Something
+ * went wrong". Unknown codes are echoed so the cause is visible.
+ */
+export function authErrorMessage(err: unknown, unknownFallback: string): string {
+  const code = errorCode(err);
+  switch (code) {
+    case "auth/invalid-credential":
+    case "auth/invalid-login-credentials":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+      return "Email or password is incorrect.";
+    case "auth/invalid-email":
+      return "That email address isn't valid.";
+    case "auth/missing-password":
+    case "auth/missing-email":
+      return "Enter both your email and password.";
+    case "auth/user-disabled":
+      return "This account has been disabled.";
+    case "auth/too-many-requests":
+      return "Too many attempts. Wait a minute and try again.";
+    case "auth/network-request-failed":
+      return "Can't reach the sign-in service. Check your connection and try again.";
+    case "auth/operation-not-allowed":
+      return "Email and password sign-in isn't enabled for this project. Turn it on in Firebase → Authentication → Sign-in method.";
+    case "auth/unauthorized-domain":
+      return "Sign-in isn't authorised for this domain. Add it in Firebase → Authentication → Settings → Authorized domains.";
+    case "auth/invalid-api-key":
+    case "auth/api-key-not-valid":
+    case "auth/configuration-not-found":
+      return "Firebase isn't configured for this deployment. Check the NEXT_PUBLIC_FIREBASE_* variables.";
+    case "auth/email-already-in-use":
+      return "An account with this email already exists. Log in instead.";
+    case "auth/weak-password":
+      return "Choose a stronger password (at least 6 characters).";
+    case "auth/internal-error":
+      return "The sign-in service had a problem. Try again in a moment.";
+    default:
+      return code ? `${unknownFallback} (${code}).` : `${unknownFallback}.`;
+  }
+}
+
 export async function signUp(email: string, password: string, name: string, discipline: string) {
   const credential = await createUserWithEmailAndPassword(auth, email, password);
   await updateProfile(credential.user, { displayName: name });

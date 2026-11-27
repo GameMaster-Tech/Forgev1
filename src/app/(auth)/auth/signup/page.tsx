@@ -5,7 +5,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, ArrowRight, AlertCircle, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { signUp, signInWithGoogle, googleAuthErrorMessage, isPopupDismissal } from "@/lib/firebase/auth";
+import {
+  signUp,
+  signInWithGoogle,
+  googleAuthErrorMessage,
+  isPopupDismissal,
+  authErrorMessage,
+} from "@/lib/firebase/auth";
 
 const ease = [0.22, 0.61, 0.36, 1] as const;
 
@@ -42,14 +48,8 @@ export default function SignupPage() {
       await signUp(email, password, name, discipline);
       router.push("/research");
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Sign up failed";
-      if (message.includes("email-already-in-use")) {
-        setError("An account with this email already exists.");
-      } else if (message.includes("weak-password")) {
-        setError("Password must be at least 6 characters.");
-      } else {
-        setError("Something went wrong. Please try again.");
-      }
+      console.error("[auth] email sign-up failed", err);
+      setError(authErrorMessage(err, "Sign-up failed. Please try again"));
     } finally {
       setLoading(false);
     }
